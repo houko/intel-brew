@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 
-// Served from GitHub Pages at https://houko.github.io/intel-brew/; Start derives the router basepath from `base`.
+// Served from GitHub Pages at https://blog.xiaomo.info/intel-brew/ (see src/lib/seo.ts); Start derives the router basepath from `base`.
 export default defineConfig({
   base: '/intel-brew/',
   resolve: { tsconfigPaths: true },

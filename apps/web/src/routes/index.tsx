@@ -3,8 +3,34 @@ import { useEffect, useState } from 'react'
 import { AsciiMug } from '../components/AsciiMug'
 import { SiteFooter, SiteHeader } from '../components/SiteChrome'
 import { highlight } from '../lib/highlight'
+import { SITE_NAME, SITE_URL, pageHead } from '../lib/seo'
 
-export const Route = createFileRoute('/')({ component: Home })
+const DESCRIPTION =
+  'The official Homebrew installer only supports Apple Silicon. intel-brew installs vanilla Homebrew on Hackintosh and Intel (x86_64) Macs in one line.'
+
+export const Route = createFileRoute('/')({
+  head: () => ({
+    ...pageHead({ title: 'intel-brew · Install Homebrew on Hackintosh and Intel Macs', description: DESCRIPTION, path: '' }),
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: SITE_NAME,
+          description: DESCRIPTION,
+          url: SITE_URL,
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'macOS 11 or later (Intel x86_64)',
+          license: 'https://opensource.org/license/bsd-2-clause',
+          codeRepository: 'https://github.com/houko/intel-brew',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        }),
+      },
+    ],
+  }),
+  component: Home,
+})
 
 const INSTALL =
   '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/houko/intel-brew/main/install.sh)"'

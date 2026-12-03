@@ -50,7 +50,7 @@ The official uninstaller works on Intel:
 | Path | What |
 | --- | --- |
 | `install.sh` | The installer. Stays at the repository root so the install URL never changes. |
-| `apps/web` | The website: TanStack Start (prerendered to static HTML), Router, Query and Table, styled with Tailwind CSS. Deployed to GitHub Pages on every push to `main`. |
+| `apps/web` | The website: TanStack Start (prerendered to static HTML), Router and Table, styled with Tailwind CSS. Deployed to GitHub Pages on every push to `main`. |
 
 ```bash
 pnpm install

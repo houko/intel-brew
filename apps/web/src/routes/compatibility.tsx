@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { SiteFooter, SiteHeader } from '../components/SiteChrome'
 import {
   createColumnHelper,
   createSortedRowModel,
@@ -38,13 +39,13 @@ const releases: Release[] = [
 const statusLabel: Record<Status, string> = {
   supported: 'Installs',
   refused: 'Refused by the script',
-  'no-intel': 'macOS has no Intel build',
+  'no-intel': 'No Intel build of macOS',
 }
 
-const statusStyle: Record<Status, { text: string; dot: string }> = {
-  supported: { text: 'text-ok', dot: 'bg-ok shadow-[0_0_8px_var(--color-ok)]' },
-  refused: { text: 'text-muted', dot: 'bg-bad' },
-  'no-intel': { text: 'text-muted', dot: 'bg-dim' },
+const statusColor: Record<Status, string> = {
+  supported: 'text-[#7FD18B]',
+  refused: 'text-[#F2685A]',
+  'no-intel': 'text-[#8E8A83]',
 }
 
 const features = tableFeatures({
@@ -61,21 +62,16 @@ const columns = helper.columns([
     sortFn: 'basic',
     cell: (info) => `${info.row.original.name} ${info.row.original.version}`,
   }),
-  helper.accessor('tier', { header: 'Homebrew support', sortFn: 'basic' }),
+  helper.accessor('tier', { header: 'Homebrew', sortFn: 'basic' }),
   helper.accessor('status', {
     header: 'intel-brew',
     sortFn: 'basic',
-    cell: (info) => (
-      <span className={`inline-flex items-center gap-2 ${statusStyle[info.getValue()].text}`}>
-        <span className={`size-1.75 flex-none rounded-full ${statusStyle[info.getValue()].dot}`} />
-        {statusLabel[info.getValue()]}
-      </span>
-    ),
+    cell: (info) => <span className={statusColor[info.getValue()]}>{statusLabel[info.getValue()]}</span>,
   }),
   helper.accessor('ci', {
-    header: 'Tested in CI',
+    header: 'CI',
     sortFn: 'basic',
-    cell: (info) => (info.getValue() ? '✓ Every push and weekly' : ''),
+    cell: (info) => (info.getValue() ? 'Every push and weekly' : ''),
   }),
 ])
 
@@ -84,58 +80,70 @@ function Compatibility() {
 
   return (
     <>
-      <section className="pt-18 pb-10">
-        <h1 className="mb-4 text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.05] font-bold tracking-[-0.04em]">Compatibility</h1>
-        <p className="max-w-xl text-[clamp(1.05rem,2vw,1.25rem)] text-muted">
-          Homebrew moved Intel Macs to{' '}
-          <a className="text-brew" href="https://docs.brew.sh/Support-Tiers">
-            Tier 3
-          </a>{' '}
-          in September 2026 and plans to stop running on them around September 2027.
-        </p>
-      </section>
-      <div className="overflow-x-auto rounded-2xl border border-white/14 bg-surface/70">
-        <table className="w-full border-collapse text-[0.925rem]">
-          <thead className="bg-white/2.5">
-            {table.getHeaderGroups().map((group) => (
-              <tr key={group.id}>
-                {group.headers.map((header) => {
-                  const sorted = header.column.getIsSorted()
-                  return (
-                    <th
-                      key={header.id}
-                      aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}
-                      className="border-b border-white/14 p-0 text-left text-[0.8rem] font-semibold tracking-[0.06em] whitespace-nowrap text-muted uppercase max-sm:[&:is(:nth-child(2),:nth-child(4))]:hidden"
-                    >
-                      <button
-                        type="button"
-                        onClick={header.column.getToggleSortingHandler()}
-                        className="flex w-full cursor-pointer gap-1.5 px-5 py-3.5 max-sm:px-4 uppercase hover:text-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brew"
+      <SiteHeader />
+      <section className="mx-auto flex max-w-[820px] flex-col gap-8 px-7 pt-16 pb-[120px]">
+        <div className="flex flex-col items-center gap-3.5 text-center">
+          <span className="font-mono text-[13px] text-[#6E6A64]">
+            <span className="text-[var(--accent)]">//</span> compatibility
+          </span>
+          <h1 className="text-[clamp(30px,5vw,40px)] leading-[1.2] font-bold tracking-[-0.03em]">
+            Which macOS? <span className="text-[#8E8A83]">Big Sur and later.</span>
+          </h1>
+          <p className="max-w-[560px] text-[15px] leading-[1.75] text-[#8E8A83]">
+            Homebrew moved Intel Macs to{' '}
+            <a className="text-[#F2EFE9] underline decoration-white/20 underline-offset-4 hover:decoration-[var(--accent)]" href="https://docs.brew.sh/Support-Tiers">
+              Tier 3
+            </a>{' '}
+            in September 2026 and plans to stop running on them around September 2027.
+          </p>
+        </div>
+        <div className="overflow-x-auto rounded-[14px] border border-white/[0.08] bg-[#121110]">
+          <table className="w-full border-collapse text-[15px]">
+            <thead>
+              {table.getHeaderGroups().map((group) => (
+                <tr key={group.id} className="border-b border-white/10">
+                  {group.headers.map((header) => {
+                    const sorted = header.column.getIsSorted()
+                    return (
+                      <th
+                        key={header.id}
+                        aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}
+                        className="p-0 text-left font-mono text-xs font-normal whitespace-nowrap text-[#6E6A64] max-sm:[&:is(:nth-child(2),:nth-child(4))]:hidden"
                       >
-                        <table.FlexRender header={header} />
-                        <span className="text-brew" aria-hidden="true">
-                          {sorted === 'asc' ? '↑' : sorted === 'desc' ? '↓' : ''}
-                        </span>
-                      </button>
-                    </th>
-                  )
-                })}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="border-b border-white/8 last:border-0 hover:bg-white/2 [&>td:first-child]:font-semibold">
-                {row.getAllCells().map((cell) => (
-                  <td key={cell.id} className="px-5 py-4 whitespace-nowrap max-sm:px-4 max-sm:whitespace-normal max-sm:[&:is(:nth-child(2),:nth-child(4))]:hidden">
-                    <table.FlexRender cell={cell} />
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                        <button
+                          type="button"
+                          onClick={header.column.getToggleSortingHandler()}
+                          className="flex min-h-11 w-full cursor-pointer items-center gap-1.5 px-5 hover:text-[#F2EFE9] max-sm:px-4"
+                        >
+                          <table.FlexRender header={header} />
+                          <span className="text-[var(--accent)]" aria-hidden="true">
+                            {sorted === 'asc' ? '↑' : sorted === 'desc' ? '↓' : ''}
+                          </span>
+                        </button>
+                      </th>
+                    )
+                  })}
+                </tr>
+              ))}
+            </thead>
+            <tbody>
+              {table.getRowModel().rows.map((row) => (
+                <tr key={row.id} className="border-b border-white/[0.06] last:border-0">
+                  {row.getAllCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="px-5 py-4 whitespace-nowrap text-[#CFCAC2] first:font-medium first:text-[#F2EFE9] max-sm:px-4 max-sm:whitespace-normal max-sm:[&:is(:nth-child(2),:nth-child(4))]:hidden"
+                    >
+                      <table.FlexRender cell={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <SiteFooter />
     </>
   )
 }

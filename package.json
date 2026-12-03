@@ -1,0 +1,11 @@
+{
+  "name": "intel-brew",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "typecheck": "pnpm --filter web typecheck",
+    "lint:sh": "shellcheck install.sh"
+  }
+}

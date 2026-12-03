@@ -13,35 +13,39 @@ const SCENES = [
   {
     tab: 'official',
     cmd: '/bin/bash -c "$(curl -fsSL …/Homebrew/install/HEAD/install.sh)"',
-    out: `Error: the official installer only supports Apple Silicon
+    out: `Error: Homebrew on macOS is only supported on Apple Silicon processors!
   On a Hackintosh or Intel Mac, this is where it ends.`,
   },
   {
     tab: 'intel-brew',
     cmd: '/bin/bash -c "$(curl -fsSL …/intel-brew/main/install.sh)"',
-    out: `Directories that will be changed:
-  /usr/local/Homebrew  /usr/local/bin  ...
-Continue? [y/N] y
-==> Cloning Homebrew/brew (latest release)
-==> Linking /usr/local/bin/brew
-==> brew update
-✓ Done. This is vanilla Homebrew.`,
+    out: `==> This script will install Homebrew to /usr/local (Intel x86_64):
+  /usr/local/bin/brew  /usr/local/Homebrew  …
+Press RETURN to continue or any other key to abort:
+==> Creating directories
+==> Downloading Homebrew/brew
+==> Running brew update
+==> Installation successful!`,
   },
   {
     tab: '--dry-run',
     cmd: 'bash install.sh --dry-run',
-    out: `[dry-run] mkdir -p /usr/local/Homebrew ...
-[dry-run] chown -R $USER /usr/local/...
-[dry-run] git clone Homebrew/brew
-[dry-run] ln -s ... /usr/local/bin/brew
-  Prints the commands. Runs nothing.`,
+    out: `==> Creating directories
+  /usr/bin/sudo /bin/mkdir -p /usr/local/bin /usr/local/Homebrew …
+==> Setting ownership and permissions
+  /usr/bin/sudo /usr/sbin/chown $USER:admin /usr/local/bin …
+==> Downloading Homebrew/brew
+  /usr/bin/git config remote.origin.url https://github.com/Homebrew/brew
+==> Dry run finished; nothing was changed.`,
   },
   {
     tab: 'brew install',
     cmd: 'brew install wget',
-    out: `==> Fetching wget
-==> No Intel bottle, building from source…
-✓ /usr/local/Cellar/wget
+    out: `Warning: You are using macOS on Intel x86_64.
+Homebrew no longer builds bottles for this configuration.
+==> ./configure --prefix=/usr/local/Cellar/wget/1.25.0_2
+==> make install
+🍺  /usr/local/Cellar/wget/1.25.0_2
   Small formulae take minutes. llvm or gcc can take hours.`,
   },
 ]
@@ -55,9 +59,9 @@ const FEATURES = [
   },
   {
     n: '02',
-    art: `[?] mkdir  /usr/local/…\n[?] git clone brew\n[y/N] _`,
+    art: `  /usr/local/Homebrew\n  /usr/local/bin/brew\nPress RETURN _`,
     title: 'See it before it runs',
-    desc: 'It lists every directory it will change and asks first. Add --dry-run to print the commands without running them.',
+    desc: 'It lists every directory it will create or change and asks first. Add --dry-run to print the commands without running them.',
   },
   {
     n: '03',
@@ -102,6 +106,8 @@ function CopyCommand() {
     </div>
   )
 }
+
+const panelText = 'col-start-1 row-start-1 m-0 font-[inherit] whitespace-pre-wrap [overflow-wrap:anywhere]'
 
 function DemoTerminal() {
   const [scene, setScene] = useState(1)
@@ -158,7 +164,7 @@ function DemoTerminal() {
               <span key={c} className="size-3 rounded-full shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.25)]" style={{ background: c }} />
             ))}
           </div>
-          <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs text-[#8E8A83]">hackintosh — zsh — 120×32</span>
+          <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs text-[#8E8A83] max-sm:hidden">hackintosh — zsh — 120×32</span>
           <button
             type="button"
             onClick={() => pick(scene)}
@@ -174,7 +180,7 @@ function DemoTerminal() {
         </div>
 
         {/* tabs */}
-        <div role="tablist" aria-label="Demo" className="grid grid-cols-4 border-b border-white/[0.06] bg-[#191816]">
+        <div role="tablist" aria-label="Demo" className="grid grid-cols-4 border-b border-white/[0.06] bg-[#191816] max-sm:grid-cols-2">
           {SCENES.map((s, i) => {
             const on = i === scene
             const pct = on ? Math.round((70 * Math.min(chars, s.out.length)) / s.out.length + (30 * hold) / 100) : 0
@@ -185,7 +191,7 @@ function DemoTerminal() {
                 role="tab"
                 aria-selected={on}
                 onClick={() => pick(i)}
-                className={`relative flex min-h-10 items-center justify-center gap-2 overflow-hidden whitespace-nowrap border-l border-white/5 px-2.5 font-mono text-[12.5px] ${on ? 'bg-[#121110] text-[#F2EFE9]' : 'text-[#8E8A83]'}`}
+                className={`relative flex min-h-10 items-center justify-center gap-2 overflow-hidden whitespace-nowrap border-l border-white/5 px-2.5 font-mono text-[12.5px] max-sm:nth-[n+3]:border-t ${on ? 'bg-[#121110] text-[#F2EFE9]' : 'text-[#8E8A83]'}`}
               >
                 <span className="absolute inset-x-0 top-0 h-0.5" style={{ background: on ? 'var(--accent)' : 'transparent' }} />
                 <span className="size-[7px] shrink-0 rounded-full" style={{ background: i === 0 ? '#F2685A' : '#7FD18B' }} />
@@ -196,12 +202,22 @@ function DemoTerminal() {
           })}
         </div>
 
-        <pre role="tabpanel" aria-live="polite" className="m-0 h-[236px] overflow-hidden whitespace-pre-wrap px-[26px] py-[22px] font-mono text-[13.5px] leading-[1.85] text-[#CFCAC2]">
-          <span className="text-[var(--accent)]">❯</span> {highlight(SCENES[scene].cmd)}
-          {'\n'}
-          {highlight(out.slice(0, chars))}
-          <span className="inline-block h-[15px] w-2 animate-[blink_1s_steps(1)_infinite] bg-[var(--accent)] align-[-3px]" />
-        </pre>
+        {/* Every scene is rendered invisibly in the same grid cell, so the panel is as tall as the longest scene at any width and never jumps or clips while typing. */}
+        <div className="grid px-[26px] py-[22px] font-mono text-[13.5px] leading-[1.85] text-[#CFCAC2] max-sm:px-4 max-sm:text-[12px]">
+          {SCENES.map((s) => (
+            <pre key={s.tab} aria-hidden className={`${panelText} invisible`}>
+              ❯ {s.cmd}
+              {'\n'}
+              {s.out}█
+            </pre>
+          ))}
+          <pre role="tabpanel" aria-live="polite" className={panelText}>
+            <span className="text-[var(--accent)]">❯</span> {highlight(SCENES[scene].cmd)}
+            {'\n'}
+            {highlight(out.slice(0, chars))}
+            <span className="inline-block h-[15px] w-2 animate-[blink_1s_steps(1)_infinite] bg-[var(--accent)] align-[-3px]" />
+          </pre>
+        </div>
 
         {/* status bar */}
         <div className="flex min-h-[34px] flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] bg-[#0F0E0D] px-4 font-mono text-[11.5px] text-[#6E6A64]">

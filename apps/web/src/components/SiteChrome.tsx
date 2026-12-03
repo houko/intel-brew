@@ -3,12 +3,12 @@ import { Logo } from './Logo'
 
 export const REPO = 'https://github.com/houko/intel-brew'
 
-const navLink = 'p-3 text-[#8E8A83] hover:text-white'
+const navLink = 'p-3 text-[#8E8A83] hover:text-white max-sm:px-2'
 
 export function SiteHeader() {
   return (
     <header>
-      <nav className="mx-auto flex min-h-[68px] max-w-[1120px] flex-wrap items-center justify-between gap-3 px-7">
+      <nav className="mx-auto flex min-h-[68px] max-w-[1120px] flex-wrap items-center justify-between gap-3 px-7 max-sm:gap-1 max-sm:px-5">
         <Link to="/" hash="top" className="flex items-center gap-2.5 font-mono text-[15px] font-semibold">
           <Logo size={28} />
           <span>
@@ -26,13 +26,13 @@ export function SiteHeader() {
             <Link to="/" hash="faq" className={navLink}>
               FAQ
             </Link>
-            <Link to="/compatibility" className={`${navLink} data-[status=active]:text-white`}>
-              Compatibility
-            </Link>
             <a href={`${REPO}#readme`} className={navLink}>
               Docs
             </a>
           </span>
+          <Link to="/compatibility" className={`${navLink} data-[status=active]:text-white`}>
+            Compatibility
+          </Link>
           <a href={REPO} className="ml-1.5 inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-white/12 px-3.5 font-medium">
             GitHub
           </a>

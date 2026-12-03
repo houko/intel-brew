@@ -1,25 +1,16 @@
-export function Logo({ size = 28 }: { size?: number }) {
+export function Logo({ size = 28, accent = 'var(--accent, #FF5B1F)' }: { size?: number; accent?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="logo-fill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffcf70" />
-          <stop offset="1" stopColor="#f08a24" />
-        </linearGradient>
-      </defs>
-      <g stroke="#5b8def" strokeWidth="2" strokeLinecap="round">
-        {[11, 16, 21].map((p) => (
-          <g key={p}>
-            <line x1={p} y1="2" x2={p} y2="6" />
-            <line x1={p} y1="26" x2={p} y2="30" />
-            <line x1="2" y1={p} x2="6" y2={p} />
-            <line x1="26" y1={p} x2="30" y2={p} />
-          </g>
-        ))}
-      </g>
-      <rect x="6" y="6" width="20" height="20" rx="5" fill="url(#logo-fill)" />
-      <path d="M12 13h7v6.5a2.5 2.5 0 0 1-2.5 2.5h-2a2.5 2.5 0 0 1-2.5-2.5z M19 15h1.5a1.75 1.75 0 0 1 0 3.5H19" fill="none" stroke="#3a1f05" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M12.5 11.2c.8-.9 1.8-.9 2.6 0 .8-.9 1.8-.9 2.6 0" fill="none" stroke="#3a1f05" strokeWidth="1.4" strokeLinecap="round" />
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M2.5 15.5h3M2.5 19.5h3M2.5 23.5h3" stroke="#F2EFE9" strokeWidth="2" strokeLinecap="round" />
+      <rect x="6.5" y="11" width="15" height="17" rx="3" fill={accent} stroke="#F2EFE9" strokeWidth="2" />
+      <path d="M21.5 14.5h2.5a3 3 0 0 1 3 3v3.5a3 3 0 0 1-3 3h-2.5" stroke="#F2EFE9" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="10" cy="10" r="3.4" fill="#F2EFE9" />
+      <circle cx="14.5" cy="8" r="4" fill="#F2EFE9" />
+      <circle cx="19" cy="10" r="3.4" fill="#F2EFE9" />
+      <rect x="6.5" y="9.5" width="15" height="4" fill="#F2EFE9" />
+      <circle cx="11" cy="21" r="1.3" fill="#F2EFE9" opacity=".7" />
+      <circle cx="16.5" cy="18" r="1" fill="#F2EFE9" opacity=".7" />
+      <circle cx="14.5" cy="24.5" r=".9" fill="#F2EFE9" opacity=".7" />
     </svg>
   )
 }

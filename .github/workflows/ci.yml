@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, to catch upstream Homebrew changes that break Intel installs.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh
+
+  install-intel:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Remove the preinstalled Homebrew
+        run: |
+          NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)"
+          test ! -e /usr/local/bin/brew
+
+      - name: Dry run changes nothing
+        run: |
+          ./install.sh --dry-run
+          test ! -e /usr/local/bin/brew
+
+      - name: Install
+        run: ./install.sh
+
+      - name: Running again is a no-op
+        run: ./install.sh
+
+      - name: Verify brew works
+        run: |
+          brew --version
+          brew config
+          brew install hello
+          hello
+
+  refuse-apple-silicon:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer refuses to run on arm64
+        run: |
+          if ./install.sh --dry-run; then
+            echo "install.sh should fail on Apple Silicon" >&2
+            exit 1
+          fi

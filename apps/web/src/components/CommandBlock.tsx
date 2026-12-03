@@ -12,10 +12,12 @@ export function CommandBlock({ command, label }: { command: string; label: strin
   return (
     <div className="command">
       <code>
-        <span className="prompt" aria-hidden="true">$ </span>
+        <span className="ps1" aria-hidden="true">
+          ${' '}
+        </span>
         {command}
       </code>
-      <button type="button" onClick={copy} aria-label={label}>
+      <button type="button" onClick={copy} aria-label={label} data-copied={copied || undefined}>
         {copied ? 'Copied' : 'Copy'}
       </button>
     </div>

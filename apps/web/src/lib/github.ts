@@ -27,3 +27,8 @@ export const latestCiRun = queryOptions({
     return data.workflow_runs[0] ?? null
   },
 })
+
+export const repoInfo = queryOptions({
+  queryKey: ['github', REPO],
+  queryFn: () => getJson<{ stargazers_count: number }>(`/repos/${REPO}`),
+})

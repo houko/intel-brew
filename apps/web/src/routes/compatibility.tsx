@@ -59,12 +59,17 @@ const columns = helper.columns([
   helper.accessor('status', {
     header: 'intel-brew',
     sortFn: 'basic',
-    cell: (info) => <span className={`badge ${info.getValue()}`}>{statusLabel[info.getValue()]}</span>,
+    cell: (info) => (
+      <span className={`status ${info.getValue()}`}>
+        <span className="dot" />
+        {statusLabel[info.getValue()]}
+      </span>
+    ),
   }),
   helper.accessor('ci', {
     header: 'Tested in CI',
     sortFn: 'basic',
-    cell: (info) => (info.getValue() ? 'Every push and weekly' : ''),
+    cell: (info) => (info.getValue() ? '✓ Every push and weekly' : ''),
   }),
 ])
 
@@ -73,43 +78,47 @@ function Compatibility() {
 
   return (
     <main>
-      <h1>Compatibility</h1>
-      <p className="lead">
-        Homebrew moved Intel Macs to <a href="https://docs.brew.sh/Support-Tiers">Tier 3</a> in September 2026 and plans to stop running on them
-        around September 2027.
-      </p>
-      <table className="matrix">
-        <thead>
-          {table.getHeaderGroups().map((group) => (
-            <tr key={group.id}>
-              {group.headers.map((header) => {
-                const sorted = header.column.getIsSorted()
-                return (
-                  <th key={header.id} aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}>
-                    <button type="button" onClick={header.column.getToggleSortingHandler()}>
-                      <table.FlexRender header={header} />
-                      <span className="sort" aria-hidden="true">
-                        {sorted === 'asc' ? '↑' : sorted === 'desc' ? '↓' : ''}
-                      </span>
-                    </button>
-                  </th>
-                )
-              })}
-            </tr>
-          ))}
-        </thead>
-        <tbody>
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id}>
-              {row.getAllCells().map((cell) => (
-                <td key={cell.id}>
-                  <table.FlexRender cell={cell} />
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <section className="page-head">
+        <h1>Compatibility</h1>
+        <p className="lead">
+          Homebrew moved Intel Macs to <a href="https://docs.brew.sh/Support-Tiers">Tier 3</a> in September 2026 and plans to stop running on them
+          around September 2027.
+        </p>
+      </section>
+      <div className="table-card">
+        <table className="matrix">
+          <thead>
+            {table.getHeaderGroups().map((group) => (
+              <tr key={group.id}>
+                {group.headers.map((header) => {
+                  const sorted = header.column.getIsSorted()
+                  return (
+                    <th key={header.id} aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}>
+                      <button type="button" onClick={header.column.getToggleSortingHandler()}>
+                        <table.FlexRender header={header} />
+                        <span className="sort" aria-hidden="true">
+                          {sorted === 'asc' ? '↑' : sorted === 'desc' ? '↓' : ''}
+                        </span>
+                      </button>
+                    </th>
+                  )
+                })}
+              </tr>
+            ))}
+          </thead>
+          <tbody>
+            {table.getRowModel().rows.map((row) => (
+              <tr key={row.id}>
+                {row.getAllCells().map((cell) => (
+                  <td key={cell.id}>
+                    <table.FlexRender cell={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </main>
   )
 }

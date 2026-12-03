@@ -1,6 +1,6 @@
 # intel-brew
 
-Install [Homebrew](https://brew.sh) on Intel (x86_64) Macs.
+Install [Homebrew](https://brew.sh) on Intel (x86_64) Macs. Website: https://houko.github.io/intel-brew/
 
 Since September 2026 the official installer stops with `Homebrew on macOS is only supported on Apple Silicon processors!`. Homebrew itself still runs on Intel: it is a [Tier 3](https://docs.brew.sh/Support-Tiers) platform, which means no official support and no prebuilt bottles, but `brew` works and builds formulae from source. Only the installer refuses.
 
@@ -43,6 +43,20 @@ The official uninstaller works on Intel:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)"
+```
+
+## Development
+
+| Path | What |
+| --- | --- |
+| `install.sh` | The installer. Stays at the repository root so the install URL never changes. |
+| `apps/web` | The website: TanStack Start (prerendered to static HTML), Router, Query and Table. Deployed to GitHub Pages on every push to `main`. |
+
+```bash
+pnpm install
+pnpm dev          # website on http://localhost:3000/intel-brew/
+pnpm build        # static site in apps/web/dist/client
+pnpm lint:sh      # shellcheck install.sh
 ```
 
 ## License

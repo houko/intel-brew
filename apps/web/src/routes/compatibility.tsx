@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { SiteFooter, SiteHeader } from '../components/SiteChrome'
+import { pageHead } from '../lib/seo'
 import {
   createColumnHelper,
   createSortedRowModel,
@@ -10,7 +11,12 @@ import {
 } from '@tanstack/react-table'
 
 export const Route = createFileRoute('/compatibility')({
-  head: () => ({ meta: [{ title: 'Compatibility · intel-brew' }] }),
+  head: () =>
+    pageHead({
+      title: 'Compatibility · intel-brew',
+      description: 'Which macOS versions intel-brew installs Homebrew on: Big Sur 11 through Tahoe 26 on Intel Macs and Hackintosh, and which are tested in CI.',
+      path: 'compatibility/',
+    }),
   component: Compatibility,
 })
 

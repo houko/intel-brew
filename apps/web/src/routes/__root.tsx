@@ -1,5 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { siteMeta } from '../lib/seo'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -8,11 +9,11 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'theme-color', content: '#0C0B0A' },
-      { title: 'intel-brew · Homebrew for Intel Macs' },
-      { name: 'description', content: 'Install vanilla Homebrew on Hackintosh and Intel (x86_64) Macs, which the official installer no longer allows.' },
+      ...siteMeta,
     ],
     links: [
       { rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.svg`, type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {

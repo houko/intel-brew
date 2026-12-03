@@ -19,6 +19,54 @@
   --animate-reveal: reveal 0.35s ease-out both;
   --animate-blink: blink 1.1s steps(1) infinite;
 
+  --animate-drift-1: drift-1 22s ease-in-out infinite alternate;
+  --animate-drift-2: drift-2 27s ease-in-out infinite alternate;
+  --animate-drift-3: drift-3 31s ease-in-out infinite alternate;
+  --animate-sweep: sweep 9s ease-in-out infinite;
+
+  @keyframes drift-1 {
+    from {
+      transform: translate3d(-6%, -4%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(22%, 14%, 0) scale(1.2);
+    }
+  }
+
+  @keyframes drift-2 {
+    from {
+      transform: translate3d(6%, -6%, 0) scale(1.1);
+    }
+    to {
+      transform: translate3d(-24%, 18%, 0) scale(0.95);
+    }
+  }
+
+  @keyframes drift-3 {
+    from {
+      transform: translate3d(-20%, 10%, 0) scale(0.9);
+    }
+    to {
+      transform: translate3d(25%, -15%, 0) scale(1.15);
+    }
+  }
+
+  @keyframes sweep {
+    0% {
+      transform: translateY(-12rem);
+      opacity: 0;
+    }
+    15%,
+    55% {
+      opacity: 1;
+    }
+    70%,
+    100% {
+      transform: translateY(70vh);
+      opacity: 0;
+    }
+  }
+
   @keyframes reveal {
     from {
       opacity: 0;

@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { HeadContent, Link, Scripts, createRootRouteWithContext } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { Backdrop } from '#/components/Backdrop'
 import { GitHubButton } from '#/components/GitHubButton'
 import { Logo } from '#/components/Logo'
 import { REPO_URL } from '#/lib/site'
@@ -52,17 +53,5 @@ function RootDocument({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
-  )
-}
-
-// Soft amber and blue glows over a faint grid that fades out below the header.
-function Backdrop() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(40rem_28rem_at_15%_-5%,rgb(255_181_71/0.16),transparent_70%),radial-gradient(36rem_26rem_at_90%_10%,rgb(91_141_239/0.14),transparent_70%)]"
-    >
-      <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.08)_1px,transparent_1px)] bg-size-[56px_56px] opacity-50 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent_75%)]" />
-    </div>
   )
 }

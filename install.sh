@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install Homebrew on x86_64 macOS: Intel Macs and Hackintosh (Intel or AMD).
+# Install Homebrew on x86_64 macOS: Intel Macs and Hackintoshes (Intel or AMD).
 #
 # The official installer (https://github.com/Homebrew/install) refuses to run on anything but Apple Silicon, while Homebrew itself still runs on x86_64 as a Tier 3 platform: https://docs.brew.sh/Support-Tiers. This script performs the same steps the official installer used to perform on x86_64: it creates the /usr/local prefix, clones Homebrew/brew into /usr/local/Homebrew at its latest release tag and links /usr/local/bin/brew. Everything after that is done by brew itself.
 #
@@ -57,7 +57,7 @@ abort() {
 
 usage() {
   cat <<EOS
-Install Homebrew on x86_64 macOS (Intel Macs and Hackintosh) into ${HOMEBREW_PREFIX}.
+Install Homebrew on x86_64 macOS (Intel Macs and Hackintoshes) into ${HOMEBREW_PREFIX}.
 
 Usage: install.sh [options]
   -n, --dry-run   Print what would be done without changing anything.

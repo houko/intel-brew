@@ -12,7 +12,7 @@ export function SiteHeader() {
         <Link to="/" hash="top" className="flex items-center gap-2.5 font-mono text-[15px] font-semibold">
           <Logo size={28} />
           <span>
-            intel<span className="text-[var(--accent)]">-</span>brew
+            x86<span className="text-[var(--accent)]">-</span>brew
           </span>
         </Link>
         <div className="flex flex-wrap items-center gap-0.5 text-sm">
@@ -48,7 +48,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-4 px-7 pt-7 pb-10 text-[13px] text-[#6E6A64]">
         <span className="inline-flex items-center gap-2 font-mono">
           <Logo size={18} />
-          intel-brew · houko · BSD-2-Clause
+          x86-brew · houko · BSD-2-Clause
         </span>
         <span>Unofficial project. Not affiliated with Homebrew or Intel.</span>
       </div>

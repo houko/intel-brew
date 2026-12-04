@@ -6,11 +6,11 @@ import { highlight } from '../lib/highlight'
 import { SITE_NAME, SITE_URL, pageHead } from '../lib/seo'
 
 const DESCRIPTION =
-  'The official Homebrew installer only supports Apple Silicon. intel-brew installs vanilla Homebrew on Intel Macs and Hackintoshes in one line.'
+  'The official Homebrew installer only supports Apple Silicon. x86-brew installs vanilla Homebrew on Intel Macs and Hackintoshes in one line.'
 
 export const Route = createFileRoute('/')({
   head: () => ({
-    ...pageHead({ title: 'intel-brew · Install Homebrew on Intel Macs and Hackintoshes', description: DESCRIPTION, path: '' }),
+    ...pageHead({ title: 'x86-brew · Install Homebrew on Intel Macs and Hackintoshes', description: DESCRIPTION, path: '' }),
     scripts: [
       {
         type: 'application/ld+json',
@@ -43,7 +43,7 @@ const SCENES = [
   On an Intel Mac or a Hackintosh, this is where it ends.`,
   },
   {
-    tab: 'intel-brew',
+    tab: 'x86-brew',
     cmd: '/bin/bash -c "$(curl -fsSL …/intel-brew/main/install.sh)"',
     out: `==> This script will install Homebrew to /usr/local (x86_64):
   /usr/local/bin/brew  /usr/local/Homebrew  …
@@ -177,7 +177,7 @@ function DemoTerminal() {
           onClick={() => pick(1)}
           className={`inline-flex min-h-11 items-center gap-2.5 rounded-full border px-4 text-[#CFCAC2] ${scene === 1 ? 'border-[#7FD18B]/55 bg-[#7FD18B]/[0.08]' : 'border-white/10'}`}
         >
-          intel-brew <span className="text-[#7FD18B]">✓ installs Homebrew</span>
+          x86-brew <span className="text-[#7FD18B]">✓ installs Homebrew</span>
         </button>
       </div>
     </div>
@@ -271,11 +271,11 @@ function Home() {
 
       <section id="top" className="mx-auto flex max-w-[1120px] flex-col items-center px-7 pb-24 text-center">
         <AsciiMug className="animate-[fade-up_.9s_cubic-bezier(.2,.7,.2,1)_both]" />
-        <h1 className="mt-5 text-[clamp(44px,9vw,64px)] font-bold leading-[1.1] tracking-[-0.04em]">Intel brew</h1>
+        <h1 className="mt-5 text-[clamp(44px,9vw,64px)] font-bold leading-[1.1] tracking-[-0.04em]">x86-brew</h1>
         <p className="mt-4 max-w-[640px] text-[19px] leading-[1.7] text-[#9A958D]">
           The official installer only supports Apple Silicon.
           <br />
-          Intel brew installs vanilla Homebrew on Intel Macs and <span className="text-[#F2EFE9]">Hackintoshes</span> in one line.
+          x86-brew installs vanilla Homebrew on Intel Macs and <span className="text-[#F2EFE9]">Hackintoshes</span> in one line.
         </p>
         <CopyCommand />
         <p className="mt-3.5 text-[13px] text-[#6E6A64]">macOS 11+ · Requires Xcode Command Line Tools · Open source, BSD-2-Clause</p>

@@ -13,8 +13,8 @@ import {
 export const Route = createFileRoute('/compatibility')({
   head: () =>
     pageHead({
-      title: 'Compatibility · intel-brew',
-      description: 'Which macOS versions intel-brew installs Homebrew on: Big Sur 11 through Tahoe 26 on Intel Macs and Hackintoshes, and which are tested in CI.',
+      title: 'Compatibility · x86-brew',
+      description: 'Which macOS versions x86-brew installs Homebrew on: Big Sur 11 through Tahoe 26 on Intel Macs and Hackintoshes, and which are tested in CI.',
       path: 'compatibility/',
     }),
   component: Compatibility,
@@ -70,7 +70,7 @@ const columns = helper.columns([
   }),
   helper.accessor('tier', { header: 'Homebrew', sortFn: 'basic' }),
   helper.accessor('status', {
-    header: 'intel-brew',
+    header: 'x86-brew',
     sortFn: 'basic',
     cell: (info) => <span className={statusColor[info.getValue()]}>{statusLabel[info.getValue()]}</span>,
   }),

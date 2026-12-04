@@ -1,7 +1,7 @@
 #!/bin/bash
-# Install Homebrew on Intel (x86_64) Macs.
+# Install Homebrew on x86_64 macOS: Intel Macs and Hackintosh (Intel or AMD).
 #
-# The official installer (https://github.com/Homebrew/install) refuses to run on anything but Apple Silicon, while Homebrew itself still runs on Intel as a Tier 3 platform: https://docs.brew.sh/Support-Tiers. This script performs the same steps the official installer used to perform for Intel Macs: it creates the /usr/local prefix, clones Homebrew/brew into /usr/local/Homebrew at its latest release tag and links /usr/local/bin/brew. Everything after that is done by brew itself.
+# The official installer (https://github.com/Homebrew/install) refuses to run on anything but Apple Silicon, while Homebrew itself still runs on x86_64 as a Tier 3 platform: https://docs.brew.sh/Support-Tiers. This script performs the same steps the official installer used to perform on x86_64: it creates the /usr/local prefix, clones Homebrew/brew into /usr/local/Homebrew at its latest release tag and links /usr/local/bin/brew. Everything after that is done by brew itself.
 #
 # Usage:
 #   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/houko/intel-brew/main/install.sh)"
@@ -57,7 +57,7 @@ abort() {
 
 usage() {
   cat <<EOS
-Install Homebrew on Intel (x86_64) Macs into ${HOMEBREW_PREFIX}.
+Install Homebrew on x86_64 macOS (Intel Macs and Hackintosh) into ${HOMEBREW_PREFIX}.
 
 Usage: install.sh [options]
   -n, --dry-run   Print what would be done without changing anything.
@@ -175,7 +175,7 @@ fi
 
 # ---- Plan ----
 
-# Same layout the official installer created on Intel Macs, see Library/Homebrew/keg.rb in Homebrew/brew.
+# Same layout the official installer created on x86_64, see Library/Homebrew/keg.rb in Homebrew/brew.
 directories=(
   bin etc include lib libexec sbin share opt var
   Frameworks Cellar Caskroom Homebrew
@@ -203,7 +203,7 @@ do
   fi
 done
 
-ohai "This script will install Homebrew to ${HOMEBREW_PREFIX} (Intel x86_64, macOS ${macos_version}):"
+ohai "This script will install Homebrew to ${HOMEBREW_PREFIX} (x86_64, macOS ${macos_version}):"
 echo "  ${HOMEBREW_PREFIX}/bin/brew"
 echo "  ${HOMEBREW_REPOSITORY}"
 if [[ "${#mkdirs[@]}" -gt 0 ]]
@@ -287,10 +287,10 @@ fi
 ohai "Installation successful!"
 cat <<EOS
 
-Homebrew treats Intel Macs as a Tier 3 platform (https://docs.brew.sh/Support-Tiers):
-- Formulae are built from source because no bottles are published for Intel; large ones can take a long time.
+Homebrew treats x86_64 macOS as a Tier 3 platform (https://docs.brew.sh/Support-Tiers):
+- Formulae are built from source because no bottles are published for x86_64; large ones can take a long time.
 - Casks (prebuilt apps) install as usual if the app ships an Intel or universal build.
-- Report Intel-only problems to https://github.com/orgs/Homebrew/discussions, not to Homebrew's issue trackers.
+- Report x86_64-only problems to https://github.com/orgs/Homebrew/discussions, not to Homebrew's issue trackers.
 
 Homebrew collects anonymous analytics; to opt out run: brew analytics off
 To uninstall: /bin/bash -c "\$(curl -fsSL ${UNINSTALL_URL})"

@@ -37,7 +37,7 @@ export const siteMeta = [
   { property: 'og:image:type', content: 'image/png' },
   { property: 'og:image:width', content: '1200' },
   { property: 'og:image:height', content: '630' },
-  { property: 'og:image:alt', content: 'intel-brew: install Homebrew on Hackintosh and Intel Macs in one line' },
+  { property: 'og:image:alt', content: 'intel-brew: install Homebrew on x86_64 macOS, Intel Macs and Hackintosh, in one line' },
   { name: 'twitter:card', content: 'summary_large_image' },
   { name: 'twitter:image', content: OG_IMAGE },
 ]

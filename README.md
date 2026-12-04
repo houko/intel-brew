@@ -1,6 +1,6 @@
-# intel-brew
+# x86-brew
 
-Install [Homebrew](https://brew.sh) on x86_64 macOS: Intel Macs and Hackintosh (Intel or AMD). Website: https://blog.xiaomo.info/intel-brew/
+Install [Homebrew](https://brew.sh) on x86_64 macOS: Intel Macs and Hackintoshes (Intel or AMD). Website: https://blog.xiaomo.info/intel-brew/
 
 Since September 2026 the official installer stops with `Homebrew on macOS is only supported on Apple Silicon processors!`. Homebrew itself still runs on x86_64: it is a [Tier 3](https://docs.brew.sh/Support-Tiers) platform, which means no official support and no prebuilt bottles, but `brew` works and builds formulae from source. Only the installer refuses.
 

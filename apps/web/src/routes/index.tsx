@@ -6,11 +6,11 @@ import { highlight } from '../lib/highlight'
 import { SITE_NAME, SITE_URL, pageHead } from '../lib/seo'
 
 const DESCRIPTION =
-  'The official Homebrew installer only supports Apple Silicon. intel-brew installs vanilla Homebrew on Hackintosh and Intel (x86_64) Macs in one line.'
+  'The official Homebrew installer only supports Apple Silicon. intel-brew installs vanilla Homebrew on x86_64 macOS, Intel Macs and Hackintosh alike, in one line.'
 
 export const Route = createFileRoute('/')({
   head: () => ({
-    ...pageHead({ title: 'intel-brew · Install Homebrew on Hackintosh and Intel Macs', description: DESCRIPTION, path: '' }),
+    ...pageHead({ title: 'intel-brew · Install Homebrew on x86_64 macOS: Intel Macs and Hackintosh', description: DESCRIPTION, path: '' }),
     scripts: [
       {
         type: 'application/ld+json',
@@ -21,7 +21,7 @@ export const Route = createFileRoute('/')({
           description: DESCRIPTION,
           url: SITE_URL,
           applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'macOS 11 or later (Intel x86_64)',
+          operatingSystem: 'macOS 11 or later (x86_64)',
           license: 'https://opensource.org/license/bsd-2-clause',
           codeRepository: 'https://github.com/houko/intel-brew',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -40,12 +40,12 @@ const SCENES = [
     tab: 'official',
     cmd: '/bin/bash -c "$(curl -fsSL …/Homebrew/install/HEAD/install.sh)"',
     out: `Error: Homebrew on macOS is only supported on Apple Silicon processors!
-  On a Hackintosh or Intel Mac, this is where it ends.`,
+  On x86_64, Intel Mac or Hackintosh, this is where it ends.`,
   },
   {
     tab: 'intel-brew',
     cmd: '/bin/bash -c "$(curl -fsSL …/intel-brew/main/install.sh)"',
-    out: `==> This script will install Homebrew to /usr/local (Intel x86_64):
+    out: `==> This script will install Homebrew to /usr/local (x86_64):
   /usr/local/bin/brew  /usr/local/Homebrew  …
 Press RETURN to continue or any other key to abort:
 ==> Creating directories
@@ -98,12 +98,12 @@ const FEATURES = [
 ]
 
 const FAQS = [
-  { q: 'Why do installs take so long?', a: 'There are no official bottles for Intel, so formulae build from source. Small ones take minutes; llvm or gcc can take hours. Casks with an Intel or universal build install normally.' },
-  { q: 'Does it work on a Hackintosh?', a: 'A Hackintosh runs the same x86_64 macOS, so it installs exactly as it does on an Intel Mac.' },
+  { q: 'Why do installs take so long?', a: 'There are no official bottles for x86_64, so formulae build from source. Small ones take minutes; llvm or gcc can take hours. Casks with an Intel or universal build install normally.' },
+  { q: 'Does it work on a Hackintosh?', a: 'Yes, with an Intel or AMD CPU. The script only checks that macOS runs on x86_64, so a Hackintosh installs exactly like an Intel Mac.' },
   { q: 'What do I need?', a: 'macOS 11 or later, the Xcode Command Line Tools (the script opens their installer if they are missing), and an administrator account.' },
-  { q: 'Is this affiliated with Homebrew?', a: 'No. It is an unofficial project and does not modify Homebrew. Take Intel-specific problems to Homebrew Discussions, and problems with the script to this repository\'s issues.' },
-  { q: 'How do I uninstall it?', a: 'Use the official Homebrew uninstall script. It works on Intel too.' },
-  { q: 'What happens when Homebrew drops Intel?', a: 'Homebrew plans to drop Intel around September 2027. After that this script cannot help, but MacPorts still supports Intel.' },
+  { q: 'Is this affiliated with Homebrew?', a: 'No. It is an unofficial project and does not modify Homebrew. Take x86_64-specific problems to Homebrew Discussions, and problems with the script to this repository\'s issues.' },
+  { q: 'How do I uninstall it?', a: 'Use the official Homebrew uninstall script. It works on x86_64 too.' },
+  { q: 'What happens when Homebrew drops x86_64?', a: 'Homebrew plans to drop x86_64 around September 2027. After that this script cannot help, but MacPorts still supports x86_64.' },
 ]
 
 function CopyCommand() {
@@ -275,7 +275,7 @@ function Home() {
         <p className="mt-4 max-w-[640px] text-[19px] leading-[1.7] text-[#9A958D]">
           The official installer only supports Apple Silicon.
           <br />
-          Intel brew installs vanilla Homebrew on <span className="text-[#F2EFE9]">Hackintosh</span> and Intel Macs in one line.
+          Intel brew installs vanilla Homebrew on <span className="text-[#F2EFE9]">x86_64</span> macOS, Intel Macs and Hackintosh alike, in one line.
         </p>
         <CopyCommand />
         <p className="mt-3.5 text-[13px] text-[#6E6A64]">macOS 11+ · Requires Xcode Command Line Tools · Open source, BSD-2-Clause</p>

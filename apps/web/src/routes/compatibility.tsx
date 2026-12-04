@@ -14,7 +14,7 @@ export const Route = createFileRoute('/compatibility')({
   head: () =>
     pageHead({
       title: 'Compatibility · intel-brew',
-      description: 'Which macOS versions intel-brew installs Homebrew on: Big Sur 11 through Tahoe 26 on Intel Macs and Hackintosh, and which are tested in CI.',
+      description: 'Which macOS versions intel-brew installs Homebrew on: Big Sur 11 through Tahoe 26 on x86_64 (Intel Macs and Hackintosh), and which are tested in CI.',
       path: 'compatibility/',
     }),
   component: Compatibility,
@@ -45,7 +45,7 @@ const releases: Release[] = [
 const statusLabel: Record<Status, string> = {
   supported: 'Installs',
   refused: 'Refused by the script',
-  'no-intel': 'No Intel build of macOS',
+  'no-intel': 'No x86_64 build of macOS',
 }
 
 const statusColor: Record<Status, string> = {
@@ -96,11 +96,11 @@ function Compatibility() {
             Which macOS? <span className="text-[#8E8A83]">Big Sur and later.</span>
           </h1>
           <p className="max-w-[560px] text-[15px] leading-[1.75] text-[#8E8A83]">
-            Homebrew moved Intel Macs to{' '}
+            Homebrew moved x86_64 macOS to{' '}
             <a className="text-[#F2EFE9] underline decoration-white/20 underline-offset-4 hover:decoration-[var(--accent)]" href="https://docs.brew.sh/Support-Tiers">
               Tier 3
             </a>{' '}
-            in September 2026 and plans to stop running on them around September 2027.
+            in September 2026 and plans to stop running on it around September 2027.
           </p>
         </div>
         <div className="overflow-x-auto rounded-[14px] border border-white/[0.08] bg-[#121110]">

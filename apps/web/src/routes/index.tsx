@@ -6,11 +6,11 @@ import { highlight } from '../lib/highlight'
 import { SITE_NAME, SITE_URL, pageHead } from '../lib/seo'
 
 const DESCRIPTION =
-  'The official Homebrew installer only supports Apple Silicon. intel-brew installs vanilla Homebrew on x86_64 macOS, Intel Macs and Hackintosh alike, in one line.'
+  'The official Homebrew installer only supports Apple Silicon. intel-brew installs vanilla Homebrew on Intel Macs and Hackintoshes in one line.'
 
 export const Route = createFileRoute('/')({
   head: () => ({
-    ...pageHead({ title: 'intel-brew · Install Homebrew on x86_64 macOS: Intel Macs and Hackintosh', description: DESCRIPTION, path: '' }),
+    ...pageHead({ title: 'intel-brew · Install Homebrew on Intel Macs and Hackintoshes', description: DESCRIPTION, path: '' }),
     scripts: [
       {
         type: 'application/ld+json',
@@ -40,7 +40,7 @@ const SCENES = [
     tab: 'official',
     cmd: '/bin/bash -c "$(curl -fsSL …/Homebrew/install/HEAD/install.sh)"',
     out: `Error: Homebrew on macOS is only supported on Apple Silicon processors!
-  On x86_64, Intel Mac or Hackintosh, this is where it ends.`,
+  On an Intel Mac or a Hackintosh, this is where it ends.`,
   },
   {
     tab: 'intel-brew',
@@ -275,7 +275,7 @@ function Home() {
         <p className="mt-4 max-w-[640px] text-[19px] leading-[1.7] text-[#9A958D]">
           The official installer only supports Apple Silicon.
           <br />
-          Intel brew installs vanilla Homebrew on <span className="text-[#F2EFE9]">x86_64</span> macOS, Intel Macs and Hackintosh alike, in one line.
+          Intel brew installs vanilla Homebrew on Intel Macs and <span className="text-[#F2EFE9]">Hackintoshes</span> in one line.
         </p>
         <CopyCommand />
         <p className="mt-3.5 text-[13px] text-[#6E6A64]">macOS 11+ · Requires Xcode Command Line Tools · Open source, BSD-2-Clause</p>

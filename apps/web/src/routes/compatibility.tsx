@@ -14,7 +14,7 @@ export const Route = createFileRoute('/compatibility')({
   head: () =>
     pageHead({
       title: 'Compatibility · intel-brew',
-      description: 'Which macOS versions intel-brew installs Homebrew on: Big Sur 11 through Tahoe 26 on x86_64 (Intel Macs and Hackintosh), and which are tested in CI.',
+      description: 'Which macOS versions intel-brew installs Homebrew on: Big Sur 11 through Tahoe 26 on Intel Macs and Hackintoshes, and which are tested in CI.',
       path: 'compatibility/',
     }),
   component: Compatibility,

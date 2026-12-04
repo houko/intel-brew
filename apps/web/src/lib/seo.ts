@@ -1,7 +1,7 @@
 // Canonical origin of the site. GitHub Pages serves it from the owner's custom domain; houko.github.io redirects here.
 export const SITE_URL = 'https://blog.xiaomo.info/intel-brew/'
 
-export const SITE_NAME = 'intel-brew'
+export const SITE_NAME = 'x86-brew'
 
 const OG_IMAGE = `${SITE_URL}og.png`
 
@@ -37,7 +37,7 @@ export const siteMeta = [
   { property: 'og:image:type', content: 'image/png' },
   { property: 'og:image:width', content: '1200' },
   { property: 'og:image:height', content: '630' },
-  { property: 'og:image:alt', content: 'intel-brew: install Homebrew on Intel Macs and Hackintoshes in one line' },
+  { property: 'og:image:alt', content: 'x86-brew: install Homebrew on Intel Macs and Hackintoshes in one line' },
   { name: 'twitter:card', content: 'summary_large_image' },
   { name: 'twitter:image', content: OG_IMAGE },
 ]
